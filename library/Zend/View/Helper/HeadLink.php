@@ -401,6 +401,10 @@ class Zend_View_Helper_HeadLink extends Zend_View_Helper_Placeholder_Container_S
             $extras = (array) $extras;
         }
 
+        if (!isset($extras)) {
+            $extras = array();
+        }
+
         $attributes = compact('rel', 'type', 'href', 'media', 'conditionalStylesheet', 'extras');
         return $this->createData($this->_applyExtras($attributes));
     }
@@ -453,6 +457,10 @@ class Zend_View_Helper_HeadLink extends Zend_View_Helper_Placeholder_Container_S
         $href  = (string) $href;
         $type  = (string) $type;
         $title = (string) $title;
+
+        if (!isset($extras)) {
+            $extras = array();
+        }
 
         $attributes = compact('rel', 'href', 'type', 'title', 'extras');
         return $this->createData($this->_applyExtras($attributes));
